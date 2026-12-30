@@ -1,16 +1,27 @@
-// src/components/ScrollToTopButton.js
-import React from 'react';
-import { FaArrowUp } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { HiArrowUp } from 'react-icons/hi2';
+import { useI18n } from '../i18n/I18nContext';
 
-const ScrollToTopButton = ({ showScrollButton, scrollToTop }) => {
-  if (!showScrollButton) return null;
+const ScrollToTopButton = () => {
+  const [visible, setVisible] = useState(false);
+  const { t } = useI18n();
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 1200);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  if (!visible) return null;
 
   return (
     <button
-      className="scroll-to-top-button fixed bottom-10 right-10 p-3 bg-gray-800 rounded-full hover:bg-gray-700 focus:outline-none"
-      onClick={scrollToTop}
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label={t('scrollTop')}
+      className="fixed bottom-6 right-6 z-30 grid h-12 w-12 animate-fade-in place-items-center rounded-full bg-black/70 backdrop-blur transition hover:bg-black"
     >
-      <FaArrowUp className="text-white"/>
+      <HiArrowUp className="h-5 w-5" />
     </button>
   );
 };

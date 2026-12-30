@@ -1,21 +1,22 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client'; // Importa createRoot
-import { BrowserRouter as Router } from 'react-router-dom';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App';
-import UserProvider from './context/UserContext'; // Importa UserProvider
-import './index.css';  // Importa Tailwind CSS
+import { ToastProvider } from './context/ToastContext';
+import { AuthProvider } from './context/AuthContext';
+import { I18nProvider } from './i18n/I18nContext';
+import './index.css';
 
-// Obtén el elemento 'root' del DOM
-const container = document.getElementById('root');
-const root = createRoot(container); // Crea el root con createRoot
-
-// Renderiza la aplicación
-root.render(
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <UserProvider>
-      <Router>
-        <App />
-      </Router>
-    </UserProvider>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <I18nProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </ToastProvider>
+      </I18nProvider>
+    </BrowserRouter>
   </React.StrictMode>
 );
